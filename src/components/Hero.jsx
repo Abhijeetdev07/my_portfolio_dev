@@ -1,13 +1,15 @@
 import { useState, useEffect } from 'react'
 import Snowfall from 'react-snowfall';
-import { LuDownload } from "react-icons/lu";
+import { LuEye } from "react-icons/lu";
 import resumePdf from '../assets/My-Resume.pdf'
 import { motion } from 'framer-motion'
+import ResumeModal from './ResumeModal'
 
 const Hero = () => {
   const [roleText, setRoleText] = useState('')
   const [roleIndex, setRoleIndex] = useState(0)
   const [isRoleDeleting, setIsRoleDeleting] = useState(false)
+  const [isResumeOpen, setIsResumeOpen] = useState(false)
   
   const roles = ['Frontend Developer', 'Backend Developer', 'MERN Developer']
   
@@ -78,10 +80,14 @@ const Hero = () => {
             >
               View Projects
             </a>
-              <a href={resumePdf} download className="border-2 border-[var(--theme-primary)] text-[var(--theme-primary)] px-4 py-2 min-[500px]:px-6 min-[500px]:py-3 text-sm min-[500px]:text-base rounded-lg font-semibold hover:bg-[var(--theme-primary)] hover:text-gray-900 transition-colors flex items-center gap-2">
-                <span>Download Resume</span>
-                <LuDownload />
-              </a>
+              <button
+                type="button"
+                onClick={() => setIsResumeOpen(true)}
+                className="border-2 border-[var(--theme-primary)] text-[var(--theme-primary)] px-4 py-2 min-[500px]:px-6 min-[500px]:py-3 text-sm min-[500px]:text-base rounded-lg font-semibold hover:bg-[var(--theme-primary)] hover:text-gray-900 transition-colors flex items-center gap-2 cursor-pointer"
+              >
+                <span>View Resume</span>
+                <LuEye />
+              </button>
             </div>
 
             <div className="pt-6">
@@ -93,6 +99,11 @@ const Hero = () => {
           </motion.div>
         </div>
       </div>
+      <ResumeModal
+        isOpen={isResumeOpen}
+        onClose={() => setIsResumeOpen(false)}
+        resumeUrl={resumePdf}
+      />
     </section>
   )
 }
